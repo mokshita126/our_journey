@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Journey</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Pacifico&display=swap');
+
+        :root {
+            --primary-color: #ff69b4; /* Pink */
+            --secondary-color: #ff1493; /* Deep Pink */
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a2e; /* Dark Blue-Purple */
+            --card-bg: #2a2a4a;
+            --border-radius: 15px;
+            --transition-speed: 0.5s ease-in-out;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            line-height: 1.6;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUpFadeIn 0.8s forwards 0.3s;
+        }
+
+        @keyframes slideUpFadeIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+         }
+   /* hearts container sits behind templates, but above page background */
+#hearts-container{
+  position: fixed;
+  inset: 0;               /* top:0; right:0; bottom:0; left:0; */
+  pointer-events: none;   /* clicks pass through */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* make templates appear above the hearts */
+.template {
+  position: relative;
+  z-index: 2;
+}
+
+/* heart shape using CSS + pseudo elements; color/size/drift come from CSS vars */
+.heart {
+  position: absolute;
+  width: var(--heart-size, 20px);
+  height: var(--heart-size, 20px);
+  background-color: var(--heart-color, #ff69b4);
+  transform: rotate(-45deg);
+  animation-name: floatHearts;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-duration: var(--duration, 6s);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* two circles to make the top of the heart */
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: var(--heart-size, 20px);
+  height: var(--heart-size, 20px);
+  background-color: var(--heart-color, #ff69b4);
+  border-radius: 50%;
+}
+
+/* position the circles relative to the square (works for different sizes) */
+.heart::before {
+  top: calc(var(--heart-size) * -0.5);
+  left: 0;
+}
+.heart::after {
+  top: 0;
+  left: calc(var(--heart-size) * 0.5);
+}
+
+@keyframes floatHearts {
+  0%   { transform: translateY(0) rotate(-45deg) scale(0.6); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateY(-120vh) translateX(var(--drift, 0px)) rotate(-45deg) scale(1.05); opacity: 0; }
+}
+
+
+        
+	/* Template base style */
+        .template {
+          display: none;
+          text-align: center;
+          padding: 20px;
+       }
+
+       /* Image size fix */
+      .template img {
+        max-width: 50%;
+        height: auto;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      }
+
+        
+               .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+
+</head>
+<body>
+   <div class="template template1" id="template1">
+    <img src="welcome.jpeg" alt="Welcome Image" class="template-image">
+    <h1>HEY IDIOT I AM GOING TO CONTINUE MY ARGUMENT </h1>
+    <p>💖💝😘</p>
+    <button class="OPEN" onclick="showTemplate(2)">OPEN</button>
+</div>
+
+
+
+<div class="template template2" id="template2">
+    <img src="2.png" alt="Welcome Image" class="template-image">
+    <h1>❤️💖💔</h1>
+    <button class="continue" onclick="showTemplate(3)">Continue</button>
+</div>
+
+
+
+
+<div class="template" id="template3">
+    <div class="box">
+        <h2>LOVE 💝😘</h2>
+        <img src="love.png" alt="Welcome Image" class="template-image">   
+    </div>
+    <button class="continue" onclick="showTemplate(4)">Continue</button>
+</div>
+
+<div class="template" id="template4">
+    <div class="box">
+        <h2>TIME ⏰😊</h2>
+        <img src="time.png" alt="Welcome Image" class="template-image">     
+    </div>
+    <button class="continue" onclick="showTemplate(5)">Continue</button>
+</div>
+
+
+
+
+<div class="template" id="template5">
+    <div class="box">
+        <h2>EFFORTS 💪❤️</h2>
+        <img src="efforts.png" alt="Welcome Image" class="template-image">      
+    </div>
+    <button class="continue" onclick="showTemplate(6)">Continue</button>
+</div>
+
+<div class="template" id="template6">
+    <div class="box">
+        <h2>ANGER 😡❤️‍🔥</h2>
+        <img src="anger.png" alt="Welcome Image" class="template-image">     
+    </div>
+    <button class="continue" onclick="showTemplate(7)">Continue</button>
+</div> 	
+
+
+
+
+<div class="template" id="template7">
+    <div class="box">
+        <h2>POSSESSIVE & EGO 🫣😳❤️</h2>
+        <img src="ego.jpeg" alt="Welcome Image" class="template-image">       
+    </div>
+    <button class="continue" onclick="showTemplate(8)">Continue</button>
+</div>
+ 
+<div class="template" id="template8">
+    <div class="box">
+        <h2> HURT 😳❤️</h2>
+        <img src="hurt.jpeg" alt="Welcome Image" class="template-image">
+    </div>
+    <button class="continue" onclick="showTemplate(9)">Continue</button>
+</div> 
+
+
+
+
+
+<div class="template" id="template9">
+    <h1>Do you want to see our journey?</h1>
+    <button class="continue" onclick="showTemplate(10)">Yes</button>
+    <button class="continue" onclick="showNo()">No</button>
+</div>
+
+<div class="template" id="template10">
+    
+    <img src="college.jpg" alt="Welcome Image" class="template-image">
+    <h1>❤️💖</h1>
+    <p>THE FIRST PLACE WE MET IS THE COLLEGE </p>
+    <button class="continue" onclick="showTemplate(11)">Continue</button>
+</div>
+
+<div class="template" id="template11">
+   
+    <img src="beach.jpeg" alt="Welcome Image" class="template-image">
+    <h1>🏖️❤️</h1>
+    <p>THE FIRST PLACE WE WENT IS BEACH </p>
+    <button class="continue" onclick="showTemplate(12)">Continue</button>
+</div>
+
+<div class="template" id="template12">
+    <h1>😘👩‍❤️‍💋‍👨🫣</h1>
+    <p>I REALLY ENJOYED A LOT THERE AND THE PLACE WHERE U GAINED MY TRUST AND I STARTED BELIVING U </p>
+    <button class="continue" onclick="showTemplate(13)">Continue</button>
+</div>
+
+<div class="template" id="template13">
+    
+    <img src="movie.jpeg" alt="Welcome Image" class="template-image">
+    <h1>🎬💖</h1>
+    <p>THE SECOND PLACE WE WENT, I KNOW THIS PLACE IS FULL OF FIGHT BUT I LOVE IT AND ENJOYED A LOT WE WENT OUT EAT I LOVE THE PLACE 🍝 </p>
+    <button class="continue" onclick="showTemplate(14)">Continue</button>
+</div>
+
+<div class="template" id="template14">
+    <img src="lust.jpg" alt="Welcome Image" class="template-image">
+    <h1>😘👩‍❤️‍💋‍👨😘</h1>
+    <p>DO YOU REMEMBER THIS DAY WHEN WE WENT OUT TO KASU MALL, DMART WITH SRAVANI AND A SMALL RIDE.</p>
+    <button class="continue" onclick="showTemplate(15)">Continue</button>
+</div>
+
+<div class="template" id="template15">
+    
+    <img src="bike.jpg" alt="Welcome Image" class="template-image">
+    <h1>🏍️👩‍❤️‍💋‍👨😘</h1>
+    <p>THIS DAY IS REALLY AWESOME BECAUSE I LOVE TO WALK AND WE WALKED A DISTANCE. I HAVE FUNNY MEMORIES AND SOME ANGRY SITUATIONS BUT I DON'T SAY U.</p>
+    <button class="continue" onclick="showTemplate(16)">Continue</button>
+</div>
+
+<div class="template" id="template16">
+    
+    <img src="night.jpg" alt="Welcome Image" class="template-image">
+    <h1>❤️👫💖</h1>
+    <p>THE NIGHT WALK WHICH I LOVE THE MOST, BUT THAT DAY WE BOTH HAD A FIGHT AND YOU DIDN'T EVEN SAY ME A SORRY AND SCOLDING ME THAT EAT AND LEAVE.</p>
+    <button class="continue" onclick="showTemplate(17)">Continue</button>
+</div>
+
+<div class="template" id="template17">
+    
+    <img src="bangles.jpg" alt="Welcome Image" class="template-image">
+    <h1>❤️💝💖</h1>
+    <p>THE NEXT IS TEMPLE VIBE WHERE I ENJOYED A LOT AND U GIFTED ME SOMETHING SPECIAL.</p>
+    <button class="continue" onclick="showTemplate(18)">Continue</button>
+</div>
+
+<div class="template" id="template18">
+    
+    <img src="waterfall.jpg" alt="Welcome Image" class="template-image">
+    <h1>🌊😘👩‍❤️‍💋‍👨</h1>
+    <p>THE RECENT PLACE WE WENT IS WATERFALLS , I ENJOYED A LOT THROUGHOUT THE JOURNEY. THIS IS A WONDERFUL EXPERINCE.</p>
+    <button class="continue" onclick="showTemplate(19)">Continue</button>
+</div>
+
+<div class="template" id="template19">
+    
+    <img src="hands.jpg" alt="Welcome Image" class="template-image">
+    <h1>❤️💖</h1>
+    <p>I ENJOYED EVERY PHASE WITH U A LOT.</p>
+    <button class="continue" onclick="showTemplate(20)">Continue</button>
+</div>
+
+<div class="template" id="template20">
+    
+    <img src="sleeping.jpg" alt="Welcome Image" class="template-image">
+    <h1>❤️💖</h1>
+    <p>EACH AND EVERY DAY IS SPECIAL WITH U IDIOT I AM ENJOYING EVERY MOMENT WITH U.</p>
+    <button class="continue" onclick="showTemplate(21)">Continue</button>
+</div>
+
+<div class="template" id="template21">
+    
+    <img src="play.jpg" alt="Welcome Image" class="template-image">
+    <h1>😘😘</h1>
+    <p>THANK U IDIOT, STILL I HATE U A LOT FOR THE THINGS U DO.</p>
+</div>
+
+<div class="template" id="noTemplate">
+    <h1>😡😡WHY WILL U SEE GO AND ENJOY WITH LAHARI, LUX, SRAV, HIMAA. IDIOT STUPID THEY ARE IMPORTANT FOR U RIGHT 🐷.</h1>
+</div>
+
+<script>
+    function showTemplate(num) {
+        const templates = document.querySelectorAll('.template');
+        templates.forEach(template => template.style.display = 'none');
+        document.getElementById('template' + num).style.display = 'block';
+    }
+
+    function showNo() {
+        const templates = document.querySelectorAll('.template');
+        templates.forEach(template => template.style.display = 'none');
+        document.getElementById('noTemplate').style.display = 'block';
+    }
+(function () {
+  // If you already added a #hearts-container in HTML, this will use it.
+  // Otherwise it will create one.
+  let container = document.getElementById('hearts-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'hearts-container';
+    document.body.prepend(container);
+  }
+
+  const colors = ['#ff69b4', '#ff1493', '#ff0000', '#ff7ab8']; // pinks/reds
+  const sizes  = [12, 16, 20, 26, 34]; // px
+  const baseInterval = 380; // ms between hearts (adjust if too many)
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+
+    // random properties
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const size  = sizes[Math.floor(Math.random() * sizes.length)];
+    const drift = (Math.random() * 240 - 120).toFixed(0) + 'px'; // -120px .. +120px
+    const duration = (4 + Math.random() * 4).toFixed(2) + 's';    // 4s .. 8s
+
+    // assign css variables for this heart
+    heart.style.setProperty('--heart-color', color);
+    heart.style.setProperty('--heart-size', size + 'px');
+    heart.style.setProperty('--drift', drift);
+    heart.style.setProperty('--duration', duration);
+
+    // random start x across the viewport
+    const startX = Math.random() * window.innerWidth;
+    heart.style.left = startX + 'px';
+    // start slightly below the viewport
+    heart.style.top = (window.innerHeight + 10) + 'px';
+
+    // append
+    container.appendChild(heart);
+
+    // remove after animation ends (duration + short buffer)
+    const removeAfter = (parseFloat(duration) + 0.5) * 1000;
+    setTimeout(() => heart.remove(), removeAfter);
+  }
+
+  // start creating hearts continuously
+  const intervalId = setInterval(createHeart, baseInterval);
+
+  // Optional: stop generating when page hidden to save CPU (auto-resume when visible)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(intervalId);
+    } else {
+      // If you want it to resume you can recreate the interval.
+      // For simplicity we reload the page's hearts generation by creating a new interval:
+      // (You could make this more robust — omitted for brevity.)
+      setInterval(createHeart, baseInterval);
+    }
+  });
+
+  // create a few immediately so there's no initial lag
+  for (let i = 0; i < 6; i++) {
+    setTimeout(createHeart, i * 150);
+  }
+})();
+
+
+    // Start with the first template
+    showTemplate(1);
+</script>
+
+</body>
+</html>
